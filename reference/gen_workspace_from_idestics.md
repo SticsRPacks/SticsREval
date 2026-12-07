@@ -2,7 +2,8 @@
 
 Retrieves the rotations and USMs data from the IDEStics API, completes
 them with the model and plant files of the Stics repository, and
-generates the corresponding text workspace. The rotations are written to
+generates the corresponding text workspace. The rotations, with the
+IDEStics workspace and repository of each USM, are written to
 `metadata.csv` in `output_dir`.
 
 The IDEStics credentials are read from the `IDESTICS_USERNAME` and
