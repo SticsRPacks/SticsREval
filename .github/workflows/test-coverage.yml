@@ -20,6 +20,7 @@ jobs:
       - uses: ./.github/actions/setup-r-renv
         with:
           pandoc: true
+          r-version: 'release'
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
