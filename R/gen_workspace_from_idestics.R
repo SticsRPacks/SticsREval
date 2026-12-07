@@ -134,7 +134,9 @@ get_metadata <- function(url, token, usms, workspaces = NULL,
       ),
       rotation_order = .data$rotation_order,
       idestics_usm_id = .data$mus_id,
-      idestics_usm_name = paste0(.data$wsp_id, "_", .data$mus_name)
+      idestics_usm_name = paste0(.data$wsp_id, "_", .data$mus_name),
+      idestics_workspace = .data$wsp_name,
+      idestics_repository = .data$dpo_name
     )
   # Warn about the requested USMs missing from the selected workspaces, and
   # stop if none of them are found
@@ -449,8 +451,9 @@ gen_varmod_from_obs_idestics <- function(out_path) {
 #' @description
 #' Retrieves the rotations and USMs data from the IDEStics API, completes them
 #' with the model and plant files of the Stics repository, and generates the
-#' corresponding text workspace. The rotations are written to
-#' \code{metadata.csv} in \code{output_dir}.
+#' corresponding text workspace. The rotations, with the IDEStics workspace
+#' and repository of each USM, are written to \code{metadata.csv} in
+#' \code{output_dir}.
 #'
 #' The IDEStics credentials are read from the \code{IDESTICS_USERNAME} and
 #' \code{IDESTICS_PASSWORD} environment variables if they are set (e.g. in the

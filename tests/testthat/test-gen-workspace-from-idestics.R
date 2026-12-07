@@ -265,6 +265,8 @@ test_that("get_metadata returns the active rotations of the USMs", {
   expect_identical(metadata$rotation_order, c(1L, 2L))
   expect_identical(metadata$idestics_usm_id, c(1L, 2L))
   expect_identical(metadata$idestics_usm_name, c("7_usm1", "7_usm2"))
+  expect_identical(metadata$idestics_workspace, c("wsp7", "wsp7"))
+  expect_identical(metadata$idestics_repository, c("dpo1", "dpo1"))
 })
 
 test_that("get_metadata sends a single USM as a JSON array", {
