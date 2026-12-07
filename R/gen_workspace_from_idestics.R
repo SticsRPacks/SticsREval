@@ -135,8 +135,8 @@ get_metadata <- function(url, token, usms, workspaces = NULL,
       rotation_order = .data$rotation_order,
       idestics_usm_id = .data$mus_id,
       idestics_usm_name = paste0(.data$wsp_id, "_", .data$mus_name),
-      workspace = .data$wsp_name,
-      repository = .data$dpo_name
+      idestics_workspace = .data$wsp_name,
+      idestics_repository = .data$dpo_name
     )
   # Warn about the requested USMs missing from the selected workspaces, and
   # stop if none of them are found
