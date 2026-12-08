@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SticsREval</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,11 @@
       <small>Source: <a href="https://github.com/SticsRPacks/SticsREval/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.1" id="sticsreval-031">SticsREval 0.3.1<a class="anchor" aria-label="anchor" href="#sticsreval-031"></a></h2>
+<ul><li>
+<code><a href="../reference/gen_workspace_from_idestics.html">gen_workspace_from_idestics()</a></code> now also writes the IDEStics workspace (<code>idestics_workspace</code>) and repository (<code>idestics_repository</code>) of each USM to <code>metadata.csv</code> (<a href="https://github.com/SticsRPacks/SticsREval/issues/95" class="external-link">#95</a>).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="sticsreval-030">SticsREval 0.3.0<a class="anchor" aria-label="anchor" href="#sticsreval-030"></a></h2>
 <ul><li>New <code><a href="../reference/gen_workspace_from_idestics.html">gen_workspace_from_idestics()</a></code> function to build a STICS text workspace from data retrieved from the IDEStics API, for a given STICS version (<code>stics_version</code>). The USMs are requested by batches (<code>batch_size</code>), several requests being performed in parallel (<code>max_active</code>). As in <code><a href="../reference/gen_workspace_from_sms.html">gen_workspace_from_sms()</a></code>, the <code>code_shape</code> parameter of intercrop plant files is forced to 2 (<code>force_code_shape</code>). The USMs can be restricted to some IDEStics workspaces (<code>workspaces</code>) and/or repositories (<code>repositories</code>), e.g. to choose between USMs of the same name found in several workspaces. The IDEStics credentials are read from the <code>IDESTICS_USERNAME</code> and <code>IDESTICS_PASSWORD</code> environment variables, or prompted for in an interactive session.</li>

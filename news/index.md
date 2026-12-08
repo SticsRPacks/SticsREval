@@ -1,5 +1,12 @@
 # Changelog
 
+## SticsREval 0.3.1
+
+- [`gen_workspace_from_idestics()`](https://sticsrpacks.github.io/SticsREval/reference/gen_workspace_from_idestics.md)
+  now also writes the IDEStics workspace (`idestics_workspace`) and
+  repository (`idestics_repository`) of each USM to `metadata.csv`
+  ([\#95](https://github.com/SticsRPacks/SticsREval/issues/95)).
+
 ## SticsREval 0.3.0
 
 - New
