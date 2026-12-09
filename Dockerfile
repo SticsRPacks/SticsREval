@@ -61,7 +61,7 @@ COPY --from=builder /runtime-deps.txt /tmp/runtime-deps.txt
 
 RUN apt-get update -y && \
     apt-get install -y --no-install-recommends \
-      curl ca-certificates gdebi-core pandoc \
+      curl ca-certificates gdebi-core pandoc git rclone \
     && xargs -a /tmp/runtime-deps.txt apt-get install -y --no-install-recommends \
     && rm /tmp/runtime-deps.txt \
     && curl -Lo /tmp/quarto.deb \
