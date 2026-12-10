@@ -1,5 +1,18 @@
 # Changelog
 
+## SticsREval 0.3.2
+
+- [`evaluate()`](https://sticsrpacks.github.io/SticsREval/reference/evaluate.md)
+  now distinguishes unchanged variables from improved ones: a variable
+  whose rRMSE ratio is within the new `tolerance` parameter (in %,
+  default 1e-3) of 0 gets the new “Unchanged” status, instead of
+  “Improved” or “Warning”. The rRMSE ratio is no longer rounded before
+  being classified, and the tolerance is exported to `thresholds.csv`
+  ([\#98](https://github.com/SticsRPacks/SticsREval/issues/98),
+  [\#99](https://github.com/SticsRPacks/SticsREval/issues/99)).
+- The Docker image now includes `git` and `rclone`
+  ([\#97](https://github.com/SticsRPacks/SticsREval/issues/97)).
+
 ## SticsREval 0.3.1
 
 - [`gen_workspace_from_idestics()`](https://sticsrpacks.github.io/SticsREval/reference/gen_workspace_from_idestics.md)
