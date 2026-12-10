@@ -1,3 +1,9 @@
+# SticsREval 0.3.2
+
+* `evaluate()` now distinguishes unchanged variables from improved ones: a variable whose rRMSE ratio is within the new `tolerance` parameter (in %, default 1e-3) of 0 gets the new "Unchanged" status, instead of "Improved" or "Warning". The rRMSE ratio is no longer rounded before being classified, and the tolerance is exported to `thresholds.csv` (#98, #99).
+* The Docker image now includes `git` and `rclone` (#97).
+
+
 # SticsREval 0.3.1
 
 * `gen_workspace_from_idestics()` now also writes the IDEStics workspace (`idestics_workspace`) and repository (`idestics_repository`) of each USM to `metadata.csv` (#95).
