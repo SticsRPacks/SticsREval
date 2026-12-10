@@ -55,6 +55,7 @@ data"}), or NULL if it was done.}
   usms = NULL,
   var2exclude = NULL,
   percentage = 5,
+  tolerance = default_tolerance,
   output_dir = NULL,
   workspace = NULL,
   logger = default_logger
@@ -70,6 +71,8 @@ build a default \code{workspace} when one isn't supplied.}
       \item{\code{var2exclude}}{Optional character vector of variables to exclude.}
       \item{\code{percentage}}{Threshold (\%) above which a variable is flagged as
 deteriorated vs. the reference.}
+      \item{\code{tolerance}}{Tolerance (\%) on the rRMSE ratio under which a
+variable is flagged as unchanged vs. the reference.}
       \item{\code{output_dir}}{Output directory for the CSV export.}
       \item{\code{workspace}}{An optional EvalWorkspace object. If not provided, a
 new EvalWorkspace will be created from \code{eval_workspace}.}
@@ -114,8 +117,9 @@ statistics and comparing the rRMSE values for the specified variables.
 exports the global statistics (\code{global_stats.csv}) and, if a
 comparison against a reference version was performed, the
 per-variable rRMSE comparison (\code{global_rrmse_comparison.csv}, with
-each variable's status: Critical/Warning/Improved/Not tested/Other) to
-the \code{csv} subdirectory. The rRMSE comparison can be plotted
+each variable's status:
+Critical/Warning/Unchanged/Improved/Not tested/Other) to the \code{csv}
+subdirectory. The rRMSE comparison can be plotted
 with \code{\link[=plot_rrmse_comparison]{plot_rrmse_comparison()}}.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}

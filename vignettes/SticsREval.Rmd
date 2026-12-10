@@ -172,12 +172,17 @@ In the global and per-species evaluations, each variable gets a status from
 the ratio (in %) of the rRMSE increase of the candidate version over the
 reference version:
 
-| Status     | Condition                          |
-|------------|------------------------------------|
-| Critical   | ratio ≥ `percentage` %             |
-| Warning    | 0 % < ratio < `percentage` %       |
-| Improved   | ratio ≤ 0 %                        |
-| Not tested | fewer than 10 observations         |
+| Status     | Condition                                |
+|------------|------------------------------------------|
+| Critical   | ratio ≥ `percentage` %                   |
+| Warning    | `tolerance` % < ratio < `percentage` %   |
+| Unchanged  | \|ratio\| ≤ `tolerance` %                |
+| Improved   | ratio < -`tolerance` %                   |
+| Not tested | fewer than 10 observations               |
+
+`tolerance` (default 1e-3 %) absorbs negligible differences, so that a
+variable whose results did not change (e.g. after a refactoring) is reported
+as unchanged rather than improved or deteriorated.
 
 An evaluation fails if at least one variable is critical.
 

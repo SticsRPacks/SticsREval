@@ -12,6 +12,7 @@ evaluate(
   output_dir = NULL,
   report = FALSE,
   percentage = 5,
+  tolerance = default_tolerance,
   species = NULL,
   usms = NULL,
   var2exclude = NULL,
@@ -51,6 +52,10 @@ per-species pages are rendered according to \code{parallel}/\code{cores}.}
 
 \item{percentage}{threshold (\%) above which a variable is flagged as
 deteriorated vs. the reference (default 5)}
+
+\item{tolerance}{tolerance (\%) on the rRMSE ratio under which a variable
+is flagged as unchanged vs. the reference rather than improved or
+deteriorated (default 1e-3)}
 
 \item{species}{optional character vector of species to evaluate. NULL
 (default) evaluates all available species}

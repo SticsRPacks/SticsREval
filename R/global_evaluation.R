@@ -22,6 +22,7 @@ GlobalEvaluation <- R6::R6Class("GlobalEvaluation", # nolint: object_name_linter
     usms = NULL,
     var2exclude = NULL,
     percentage = NULL,
+    tolerance = NULL,
     output_dir = NULL,
     rrmse_comparison = NULL,
     stats = NULL,
@@ -63,7 +64,8 @@ GlobalEvaluation <- R6::R6Class("GlobalEvaluation", # nolint: object_name_linter
       private$logger$info("Comparing global rRMSE")
       private$rrmse_comparison <- rrmse_comparison(
         stats = private$stats,
-        percentage = private$percentage
+        percentage = private$percentage,
+        tolerance = private$tolerance
       )
       private$logger$info("Global comparison generated")
     },
@@ -103,6 +105,8 @@ GlobalEvaluation <- R6::R6Class("GlobalEvaluation", # nolint: object_name_linter
     #' @param var2exclude Optional character vector of variables to exclude.
     #' @param percentage Threshold (%) above which a variable is flagged as
     #' deteriorated vs. the reference.
+    #' @param tolerance Tolerance (%) on the rRMSE ratio under which a
+    #' variable is flagged as unchanged vs. the reference.
     #' @param output_dir Output directory for the CSV export.
     #' @param workspace An optional EvalWorkspace object. If not provided, a
     #' new EvalWorkspace will be created from `eval_workspace`.
@@ -113,6 +117,7 @@ GlobalEvaluation <- R6::R6Class("GlobalEvaluation", # nolint: object_name_linter
       usms = NULL,
       var2exclude = NULL,
       percentage = 5,
+      tolerance = default_tolerance,
       output_dir = NULL,
       workspace = NULL,
       logger = default_logger
@@ -120,6 +125,7 @@ GlobalEvaluation <- R6::R6Class("GlobalEvaluation", # nolint: object_name_linter
       private$usms <- usms
       private$var2exclude <- var2exclude
       private$percentage <- percentage
+      private$tolerance <- tolerance
       private$output_dir <- output_dir
       private$workspace <- workspace %||% EvalWorkspace$new(eval_workspace)
       private$logger <- logger
@@ -171,8 +177,9 @@ GlobalEvaluation <- R6::R6Class("GlobalEvaluation", # nolint: object_name_linter
     #' exports the global statistics (`global_stats.csv`) and, if a
     #' comparison against a reference version was performed, the
     #' per-variable rRMSE comparison (`global_rrmse_comparison.csv`, with
-    #' each variable's status: Critical/Warning/Improved/Not tested/Other) to
-    #' the `csv` subdirectory. The rRMSE comparison can be plotted
+    #' each variable's status:
+    #' Critical/Warning/Unchanged/Improved/Not tested/Other) to the `csv`
+    #' subdirectory. The rRMSE comparison can be plotted
     #' with [plot_rrmse_comparison()].
     export = function() {
       private$logger$info("Exporting global evaluation data")

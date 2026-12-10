@@ -54,6 +54,7 @@ USMEvaluation <- R6::R6Class("USMEvaluation", # nolint: object_name_linter
     usms = NULL,
     var2exclude = NULL,
     percentage = NULL,
+    tolerance = NULL,
     output_dir = NULL,
     backend = NULL,
     workspace = NULL,
@@ -275,7 +276,8 @@ USMEvaluation <- R6::R6Class("USMEvaluation", # nolint: object_name_linter
           deteriorated_usm <- deteriorated_usm_comparison(
             species = spec,
             stats = stats_usm,
-            percentage = private$percentage
+            percentage = private$percentage,
+            tolerance = private$tolerance
           )
           list(
             species = spec,
@@ -384,6 +386,8 @@ USMEvaluation <- R6::R6Class("USMEvaluation", # nolint: object_name_linter
     #' @param var2exclude Optional character vector of variables to exclude.
     #' @param percentage Threshold (%) above which a variable is flagged as
     #' deteriorated vs. the reference.
+    #' @param tolerance Tolerance (%) on the rRMSE ratio under which a
+    #' variable is flagged as unchanged vs. the reference.
     #' @param output_dir Output directory for the CSV export.
     #' @param parallel,cores Parallel execution options. Only used to build
     #' a default `backend` when one isn't supplied.
@@ -424,6 +428,7 @@ USMEvaluation <- R6::R6Class("USMEvaluation", # nolint: object_name_linter
                           usms = NULL,
                           var2exclude = NULL,
                           percentage = 5,
+                          tolerance = default_tolerance,
                           output_dir = NULL,
                           parallel = FALSE,
                           cores = NA,
@@ -449,6 +454,7 @@ USMEvaluation <- R6::R6Class("USMEvaluation", # nolint: object_name_linter
         private$usms <- usms
         private$var2exclude <- var2exclude
         private$percentage <- percentage
+        private$tolerance <- tolerance
         private$output_dir <- output_dir
         private$backend <- backend %||% ParallelBackend$new(parallel, cores)
         private$workspace <- workspace %||% EvalWorkspace$new(eval_workspace)

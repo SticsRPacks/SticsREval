@@ -31,6 +31,9 @@
 #'  per-species pages are rendered according to \code{parallel}/\code{cores}.
 #' @param percentage threshold (%) above which a variable is flagged as
 #'  deteriorated vs. the reference (default 5)
+#' @param tolerance tolerance (%) on the rRMSE ratio under which a variable
+#'  is flagged as unchanged vs. the reference rather than improved or
+#'  deteriorated (default 1e-3)
 #' @param species optional character vector of species to evaluate. NULL
 #'  (default) evaluates all available species
 #' @param usms optional character vector of USMs to evaluate. NULL
@@ -81,6 +84,7 @@ evaluate <- function(
   output_dir = NULL,
   report = FALSE,
   percentage = 5,
+  tolerance = default_tolerance,
   species = NULL,
   usms = NULL,
   var2exclude = NULL,
@@ -110,6 +114,7 @@ evaluate <- function(
       percentage = field_spec(
         type = "numeric", nullable = FALSE, min = 0, max = 100
       ),
+      tolerance = field_spec(type = "numeric", nullable = FALSE, min = 0),
       species = field_spec(type = "character", validator = validate_nonempty_chr), # nolint: line_length_linter
       usms = field_spec(type = "character", validator = validate_nonempty_chr),
       var2exclude = field_spec(type = "character", validator = validate_nonempty_chr), # nolint: line_length_linter
@@ -173,6 +178,7 @@ evaluate <- function(
     usms = usms,
     var2exclude = var2exclude,
     percentage = percentage,
+    tolerance = tolerance,
     output_dir = output_dir,
     ratio_threshold = ratio_threshold,
     degraded_threshold = degraded_threshold,
@@ -184,7 +190,7 @@ evaluate <- function(
   run_evaluations(evaluations)
 
   if (!is.null(output_dir)) {
-    export_evaluations(evaluations, output_dir, percentage)
+    export_evaluations(evaluations, output_dir, percentage, tolerance)
     if (report) {
       render_report(output_dir, open = FALSE, parallel = parallel, cores = cores) # nolint: line_length_linter
     }
@@ -231,8 +237,9 @@ initialize_eval_workspace <- function(
 
 
 create_evaluations <- function(
-  eval_workspace, species, usms, var2exclude, percentage, output_dir,
-  ratio_threshold, degraded_threshold, max_degraded_vars, parallel, cores
+  eval_workspace, species, usms, var2exclude, percentage, tolerance,
+  output_dir, ratio_threshold, degraded_threshold, max_degraded_vars,
+  parallel, cores
 ) {
   species_evaluation <- SpeciesEvaluation$new(
     eval_workspace = eval_workspace,
@@ -240,6 +247,7 @@ create_evaluations <- function(
     usms = usms,
     var2exclude = var2exclude,
     percentage = percentage,
+    tolerance = tolerance,
     output_dir = output_dir,
     parallel = parallel,
     cores = cores
@@ -250,6 +258,7 @@ create_evaluations <- function(
       usms = usms,
       var2exclude = var2exclude,
       percentage = percentage,
+      tolerance = tolerance,
       output_dir = output_dir
     ),
     "Species evaluation" = species_evaluation,
@@ -259,6 +268,7 @@ create_evaluations <- function(
       usms = usms,
       var2exclude = var2exclude,
       percentage = percentage,
+      tolerance = tolerance,
       output_dir = output_dir,
       ratio_threshold = ratio_threshold,
       degraded_threshold = degraded_threshold,
@@ -276,7 +286,9 @@ run_evaluations <- function(evaluations) {
 }
 
 
-export_evaluations <- function(evaluations, output_dir, percentage) {
+export_evaluations <- function(
+  evaluations, output_dir, percentage, tolerance = default_tolerance
+) {
   prepare_output_dir(output_dir)
 
   lapply(evaluations, function(eval) eval$export())
@@ -298,7 +310,10 @@ export_evaluations <- function(evaluations, output_dir, percentage) {
   # Thresholds shared by all evaluations, so that the dashboard can explain
   # the results without hard-coding them.
   safe_write_csv(
-    data.frame(min_obs = min_obs_threshold, percentage = percentage),
+    data.frame(
+      min_obs = min_obs_threshold, percentage = percentage,
+      tolerance = tolerance
+    ),
     csv_output_path(output_dir, "thresholds.csv")
   )
 }
