@@ -234,18 +234,28 @@ version over the reference version:</p>
 </tr>
 <tr class="even">
 <td>Warning</td>
-<td>0 % &lt; ratio &lt; <code>percentage</code> %</td>
+<td>
+<code>tolerance</code> % &lt; ratio &lt; <code>percentage</code>
+%</td>
 </tr>
 <tr class="odd">
-<td>Improved</td>
-<td>ratio ≤ 0 %</td>
+<td>Unchanged</td>
+<td>|ratio| ≤ <code>tolerance</code> %</td>
 </tr>
 <tr class="even">
+<td>Improved</td>
+<td>ratio &lt; -<code>tolerance</code> %</td>
+</tr>
+<tr class="odd">
 <td>Not tested</td>
 <td>fewer than 10 observations</td>
 </tr>
 </tbody>
 </table>
+<p><code>tolerance</code> (default 1e-3 %) absorbs negligible
+differences, so that a variable whose results did not change (e.g. after
+a refactoring) is reported as unchanged rather than improved or
+deteriorated.</p>
 <p>An evaluation fails if at least one variable is critical.</p>
 <p>In the per-USM evaluation, the following ratio is computed for each
 variable and USM:</p>

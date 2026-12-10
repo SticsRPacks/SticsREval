@@ -75,6 +75,7 @@ reference data) is reported as not evaluated, not as failed.
 <span>  output_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  report <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  percentage <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  tolerance <span class="op">=</span> <span class="va">default_tolerance</span>,</span>
 <span>  species <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  usms <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  var2exclude <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -131,6 +132,12 @@ per-species pages are rendered according to <code>parallel</code>/<code>cores</c
 <dt id="arg-percentage">percentage<a class="anchor" aria-label="anchor" href="#arg-percentage"></a></dt>
 <dd><p>threshold (%) above which a variable is flagged as
 deteriorated vs. the reference (default 5)</p></dd>
+
+
+<dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
+<dd><p>tolerance (%) on the rRMSE ratio under which a variable
+is flagged as unchanged vs. the reference rather than improved or
+deteriorated (default 1e-3)</p></dd>
 
 
 <dt id="arg-species">species<a class="anchor" aria-label="anchor" href="#arg-species"></a></dt>

@@ -58,6 +58,7 @@ Create a new GlobalEvaluation object.
       usms = NULL,
       var2exclude = NULL,
       percentage = 5,
+      tolerance = default_tolerance,
       output_dir = NULL,
       workspace = NULL,
       logger = default_logger
@@ -82,6 +83,11 @@ Create a new GlobalEvaluation object.
 
   Threshold (%) above which a variable is flagged as deteriorated vs.
   the reference.
+
+- `tolerance`:
+
+  Tolerance (%) on the rRMSE ratio under which a variable is flagged as
+  unchanged vs. the reference.
 
 - `output_dir`:
 
@@ -127,8 +133,8 @@ Export the global evaluation results to CSV files. This method exports
 the global statistics (`global_stats.csv`) and, if a comparison against
 a reference version was performed, the per-variable rRMSE comparison
 (`global_rrmse_comparison.csv`, with each variable's status:
-Critical/Warning/Improved/Not tested/Other) to the `csv` subdirectory.
-The rRMSE comparison can be plotted with
+Critical/Warning/Unchanged/Improved/Not tested/Other) to the `csv`
+subdirectory. The rRMSE comparison can be plotted with
 [`plot_rrmse_comparison()`](https://sticsrpacks.github.io/SticsREval/reference/plot_rrmse_comparison.md).
 
 #### Usage

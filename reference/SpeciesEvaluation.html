@@ -91,6 +91,7 @@ data"</code>), or NULL if at least one was done.</p></dd>
 <span>  usms <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  var2exclude <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  percentage <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  tolerance <span class="op">=</span> <span class="va">default_tolerance</span>,</span>
 <span>  output_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  parallel <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  cores <span class="op">=</span> <span class="cn">NA</span>,</span>
@@ -116,6 +117,10 @@ build a default <code>workspace</code> when one isn't supplied.</p></dd>
       <dt><code>percentage</code></dt>
 <dd><p>Threshold (%) above which a variable is flagged as
 deteriorated vs. the reference.</p></dd>
+
+      <dt><code>tolerance</code></dt>
+<dd><p>Tolerance (%) on the rRMSE ratio under which a
+variable is flagged as unchanged vs. the reference.</p></dd>
 
       <dt><code>output_dir</code></dt>
 <dd><p>Output directory for CSV/plot exports.</p></dd>

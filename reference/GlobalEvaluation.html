@@ -93,6 +93,7 @@ data"</code>), or NULL if it was done.</p></dd>
 <span>  usms <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  var2exclude <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  percentage <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>  tolerance <span class="op">=</span> <span class="va">default_tolerance</span>,</span>
 <span>  output_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  workspace <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  logger <span class="op">=</span> <span class="va">default_logger</span></span>
@@ -112,6 +113,10 @@ build a default <code>workspace</code> when one isn't supplied.</p></dd>
       <dt><code>percentage</code></dt>
 <dd><p>Threshold (%) above which a variable is flagged as
 deteriorated vs. the reference.</p></dd>
+
+      <dt><code>tolerance</code></dt>
+<dd><p>Tolerance (%) on the rRMSE ratio under which a
+variable is flagged as unchanged vs. the reference.</p></dd>
 
       <dt><code>output_dir</code></dt>
 <dd><p>Output directory for the CSV export.</p></dd>
@@ -156,8 +161,9 @@ statistics and comparing the rRMSE values for the specified variables.</p><div c
 exports the global statistics (<code>global_stats.csv</code>) and, if a
 comparison against a reference version was performed, the
 per-variable rRMSE comparison (<code>global_rrmse_comparison.csv</code>, with
-each variable's status: Critical/Warning/Improved/Not tested/Other) to
-the <code>csv</code> subdirectory. The rRMSE comparison can be plotted
+each variable's status:
+Critical/Warning/Unchanged/Improved/Not tested/Other) to the <code>csv</code>
+subdirectory. The rRMSE comparison can be plotted
 with <code><a href="plot_rrmse_comparison.html">plot_rrmse_comparison()</a></code>.</p><div class="section">
 <h4 id="usage-3">Usage<a class="anchor" aria-label="anchor" href="#usage-3"></a></h4>
 <p></p><div class="r"><div class="sourceCode"><pre><code><span><span class="va">GlobalEvaluation</span><span class="op">$</span><span class="fu">export</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><p></p></div>

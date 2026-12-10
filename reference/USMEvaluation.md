@@ -109,6 +109,7 @@ Create a new USMEvaluation object.
       usms = NULL,
       var2exclude = NULL,
       percentage = 5,
+      tolerance = default_tolerance,
       output_dir = NULL,
       parallel = FALSE,
       cores = NA,
@@ -150,6 +151,11 @@ Create a new USMEvaluation object.
 
   Threshold (%) above which a variable is flagged as deteriorated vs.
   the reference.
+
+- `tolerance`:
+
+  Tolerance (%) on the rRMSE ratio under which a variable is flagged as
+  unchanged vs. the reference.
 
 - `output_dir`:
 

@@ -21,6 +21,7 @@ evaluate(
   output_dir = NULL,
   report = FALSE,
   percentage = 5,
+  tolerance = default_tolerance,
   species = NULL,
   usms = NULL,
   var2exclude = NULL,
@@ -76,6 +77,12 @@ evaluate(
 
   threshold (%) above which a variable is flagged as deteriorated vs.
   the reference (default 5)
+
+- tolerance:
+
+  tolerance (%) on the rRMSE ratio under which a variable is flagged as
+  unchanged vs. the reference rather than improved or deteriorated
+  (default 1e-3)
 
 - species:
 
