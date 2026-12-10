@@ -6,7 +6,7 @@
 \usage{
 overview_heatmap(
   overview,
-  status_levels = c("Not tested", "Improved", "Warning", "Critical"),
+  status_levels = c("Not tested", "Improved", "Unchanged", "Warning", "Critical"),
   href = NULL
 )
 }
@@ -33,9 +33,9 @@ of species where they are critical, then warning.
 overview <- data.frame(
   species = rep(c("wheat", "maize"), each = 3),
   variable = rep(c("lai_n", "masec_n", "mafruit"), 2),
-  status = c("Critical", "Improved", "Warning", "Improved", "Not tested",
+  status = c("Critical", "Improved", "Warning", "Unchanged", "Not tested",
              "Warning"),
-  rrmse_ratio = c(12.4, -3.1, 2.7, -1.5, 0.8, 4.2),
+  rrmse_ratio = c(12.4, -3.1, 2.7, 0, 0.8, 4.2),
   rrmse_eval = c(0.42, 0.25, 0.31, 0.18, 0.40, 0.29),
   rrmse_ref = c(0.37, 0.26, 0.30, 0.18, 0.40, 0.28),
   n_obs = c(120L, 85L, 64L, 97L, 8L, 51L)

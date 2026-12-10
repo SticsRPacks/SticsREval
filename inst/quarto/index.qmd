@@ -100,7 +100,7 @@ if (is.null(species_summary)) {
 # in columns), from `species_rrmse_comparison.csv`. Species are sorted like
 # the badges above (most degraded first), variables by the number of
 # species where they are critical, then warning.
-status_levels <- c("Not tested", "Improved", "Warning", "Critical")
+status_levels <- c("Not tested", "Improved", "Unchanged", "Warning", "Critical")
 overview <- species_comparison
 if (!is.null(overview)) {
   overview <- overview[overview$status %in% status_levels, , drop = FALSE]

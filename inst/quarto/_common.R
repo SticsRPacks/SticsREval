@@ -40,10 +40,11 @@ dt <- function(df) {
 }
 
 # CSS class (see styles.css) of the badges of each status: variable
-# statuses (Critical/Warning/Improved/Not tested), species statuses
+# statuses (Critical/Warning/Unchanged/Improved/Not tested), species statuses
 # (Critical/Warning/OK) and USM evaluation results (Failed/Passed).
 tag_class <- c(
-  Critical = "tag-critical", Warning = "tag-warning", Improved = "tag-ok",
+  Critical = "tag-critical", Warning = "tag-warning",
+  Unchanged = "tag-unchanged", Improved = "tag-ok",
   OK = "tag-ok", `Not tested` = "tag-not-tested",
   Failed = "tag-critical", Passed = "tag-ok"
 )
@@ -101,9 +102,10 @@ scatter_id <- function(var) {
 # Returns the number of "Not tested" variables, invisibly.
 status_summary <- function(comparison, min_obs, href = NULL) {
   by_status <- split(comparison$variable, comparison$status)
-  statuses <- c("Critical", "Warning", "Improved", "Not tested")
+  statuses <- c("Critical", "Warning", "Unchanged", "Improved", "Not tested")
   details <- c(
-    "major rRMSE increase", "minor rRMSE increase", "rRMSE stable or improved",
+    "major rRMSE increase", "minor rRMSE increase", "rRMSE unchanged",
+    "rRMSE decrease",
     sprintf("fewer than %d observations", min_obs)
   )
 

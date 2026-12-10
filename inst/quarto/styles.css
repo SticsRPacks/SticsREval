@@ -8,6 +8,7 @@
 .tag-critical { background: #fdecea; color: #c0392b; }
 .tag-warning { background: #fef5e7; color: #b9770e; }
 .tag-ok { background: #eafaf1; color: #1e8449; }
+.tag-unchanged { background: #ebf5fb; color: #2471a3; }
 .tag-not-tested { background: #f2f3f4; color: #707b7c; }
 .tag-empty { color: #888; font-style: italic; }
 a.tag-link { text-decoration: none; }

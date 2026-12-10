@@ -97,6 +97,7 @@ if at least one species was evaluated.}
   usms = NULL,
   var2exclude = NULL,
   percentage = 5,
+  tolerance = default_tolerance,
   output_dir = NULL,
   parallel = FALSE,
   cores = NA,
@@ -127,6 +128,8 @@ evaluate.}
       \item{\code{var2exclude}}{Optional character vector of variables to exclude.}
       \item{\code{percentage}}{Threshold (\%) above which a variable is flagged as
 deteriorated vs. the reference.}
+      \item{\code{tolerance}}{Tolerance (\%) on the rRMSE ratio under which a
+variable is flagged as unchanged vs. the reference.}
       \item{\code{output_dir}}{Output directory for the CSV export.}
       \item{\code{parallel, cores}}{Parallel execution options. Only used to build
 a default \code{backend} when one isn't supplied.}

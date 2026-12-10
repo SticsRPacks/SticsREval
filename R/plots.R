@@ -31,6 +31,7 @@ plot_rrmse_comparison <- function(rrmse_comparison, percentage = 5) {
     ggplot2::scale_color_manual(values = c(
       Critical = "red",
       Warning = "orange",
+      Unchanged = "steelblue",
       Improved = "forestgreen",
       `Not tested` = "grey75",
       Other = "grey50"
@@ -74,9 +75,9 @@ severity <- function(overview, status, by) {
 #' overview <- data.frame(
 #'   species = rep(c("wheat", "maize"), each = 3),
 #'   variable = rep(c("lai_n", "masec_n", "mafruit"), 2),
-#'   status = c("Critical", "Improved", "Warning", "Improved", "Not tested",
+#'   status = c("Critical", "Improved", "Warning", "Unchanged", "Not tested",
 #'              "Warning"),
-#'   rrmse_ratio = c(12.4, -3.1, 2.7, -1.5, 0.8, 4.2),
+#'   rrmse_ratio = c(12.4, -3.1, 2.7, 0, 0.8, 4.2),
 #'   rrmse_eval = c(0.42, 0.25, 0.31, 0.18, 0.40, 0.29),
 #'   rrmse_ref = c(0.37, 0.26, 0.30, 0.18, 0.40, 0.28),
 #'   n_obs = c(120L, 85L, 64L, 97L, 8L, 51L)
@@ -93,7 +94,7 @@ severity <- function(overview, status, by) {
 #' @export
 overview_heatmap <- function(
   overview,
-  status_levels = c("Not tested", "Improved", "Warning", "Critical"),
+  status_levels = c("Not tested", "Improved", "Unchanged", "Warning", "Critical"), # nolint: line_length_linter
   href = NULL
 ) {
   species <- names(sort(
@@ -106,7 +107,10 @@ overview_heatmap <- function(
   vars <- names(n_crit)[order(-n_crit, -n_warn, names(n_crit))]
 
   # One flat color band per status, matching the badges.
-  status_colors <- c("#d5d8dc", "#82e0aa", "#f5b041", "#c0392b")
+  status_colors <- unname(c(
+    `Not tested` = "#d5d8dc", Improved = "#82e0aa", Unchanged = "#aed6f1",
+    Warning = "#f5b041", Critical = "#c0392b"
+  )[status_levels])
   bands <- seq(0, 1, length.out = length(status_levels) + 1)
   colorscale <- do.call(c, lapply(seq_along(status_colors), function(i) {
     list(

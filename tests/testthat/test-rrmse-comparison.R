@@ -112,6 +112,32 @@ test_that("add_rrmse_status works on precomputed data", {
   expect_identical(cmp$status, c("Critical", "Warning"))
 })
 
+test_that("add_rrmse_status rounds the ratio after computing the status", {
+  data <- data.frame(
+    variable = c("LAI", "MASEC"),
+    rrmse_ratio = c(0.002, -0.002),
+    n_obs = 20,
+    stringsAsFactors = FALSE
+  )
+  cmp <- add_rrmse_status(data, percentage = 5)
+  expect_identical(cmp$status, c("Warning", "Improved"))
+  expect_identical(cmp$rrmse_ratio, c(0, 0))
+})
+
+test_that("add_rrmse_status applies the tolerance on both sides", {
+  data <- data.frame(
+    variable = c("A", "B", "C", "D", "E"),
+    rrmse_ratio = c(0.2, 0.1, 0, -0.1, -0.2),
+    n_obs = 20,
+    stringsAsFactors = FALSE
+  )
+  cmp <- add_rrmse_status(data, percentage = 5, tolerance = 0.1)
+  expect_identical(
+    cmp$status,
+    c("Warning", "Unchanged", "Unchanged", "Unchanged", "Improved")
+  )
+})
+
 # ---- rrmse_status_vars ----
 
 test_that("Critical variables are at or above percentage threshold", {
@@ -160,10 +186,49 @@ test_that("Warning does not include variables with n_obs < 10", {
   expect_false("LAI" %in% rrmse_status_vars(cmp, "Warning"))
 })
 
-test_that("Improved variables have a ratio <= 0", {
+test_that("Improved variables have a ratio < 0", {
   cmp <- make_comparison(percentage = 10)
   # MASEC usm1: -10%
   expect_true("MASEC" %in% rrmse_status_vars(cmp, "Improved"))
+})
+
+test_that("Unchanged variables have a ratio of 0", {
+  stats <- data.frame(
+    group = c("reference", "evaluated"),
+    situation = c("usm1", "usm1"),
+    variable = c("LAI", "LAI"),
+    rRMSE = c(0.10, 0.10),
+    n_obs = c(20, 20),
+    stringsAsFactors = FALSE
+  )
+  cmp <- rrmse_comparison(stats, percentage = 10, species = "wheat")
+  expect_identical(rrmse_status_vars(cmp, "Unchanged"), "LAI")
+})
+
+test_that("a decrease within the tolerance is unchanged, not improved", {
+  stats <- data.frame(
+    group = c("reference", "evaluated"),
+    situation = c("usm1", "usm1"),
+    variable = c("LAI", "LAI"),
+    rRMSE = c(0.10, 0.10 * (1 - 1e-12)),
+    n_obs = c(20, 20),
+    stringsAsFactors = FALSE
+  )
+  cmp <- rrmse_comparison(stats, percentage = 10, species = "wheat")
+  expect_identical(rrmse_status_vars(cmp, "Unchanged"), "LAI")
+})
+
+test_that("an increase within the tolerance is unchanged, not warning", {
+  stats <- data.frame(
+    group = c("reference", "evaluated"),
+    situation = c("usm1", "usm1"),
+    variable = c("LAI", "LAI"),
+    rRMSE = c(0.10, 0.10 * (1 + 1e-12)),
+    n_obs = c(20, 20),
+    stringsAsFactors = FALSE
+  )
+  cmp <- rrmse_comparison(stats, percentage = 10, species = "wheat")
+  expect_identical(rrmse_status_vars(cmp, "Unchanged"), "LAI")
 })
 
 test_that("Improved does not include variables with n_obs < 10", {
@@ -205,10 +270,31 @@ test_that("log_rrmse_comparison lists variables by status", {
   )
   # LAI usm1 (+20%) and usm2 (+100%) are critical, MASEC (-10%) improved
   expect_match(out, "wheat")
+  expect_match(out, "Total variables: 3")
   expect_match(out, "2 critical")
   expect_match(out, "0 warning")
-  expect_match(out, "1 improved")
+  expect_match(out, "0 unchanged (= 0%)", fixed = TRUE)
+  expect_match(out, "1 improved (< 0%)", fixed = TRUE)
   expect_match(out, "MASEC")
+})
+
+test_that("log_rrmse_comparison counts unchanged variables apart", {
+  stats <- data.frame(
+    group = c("reference", "reference", "evaluated", "evaluated"),
+    situation = c("usm1", "usm1", "usm1", "usm1"),
+    variable = c("LAI", "MASEC", "LAI", "MASEC"),
+    rRMSE = c(0.10, 0.20, 0.10, 0.18),
+    n_obs = c(20, 20, 20, 20),
+    stringsAsFactors = FALSE
+  )
+  cmp <- rrmse_comparison(stats, percentage = 10)
+  out <- paste(
+    cli::cli_fmt(log_rrmse_comparison(cmp, percentage = 10)),
+    collapse = "\n"
+  )
+  expect_match(out, "Total variables: 2")
+  expect_match(out, "1 unchanged")
+  expect_match(out, "1 improved")
 })
 
 test_that("log_rrmse_comparison prints nothing for an empty comparison", {
@@ -245,6 +331,19 @@ test_that("deteriorated_usm_comparison is sorted descending by ratio", {
     make_stats(), percentage = 10, species = "wheat"
   )
   expect_identical(cmp$rrmse_ratio, sort(cmp$rrmse_ratio, decreasing = TRUE))
+})
+
+test_that("deteriorated_usm_comparison drops unchanged rows", {
+  stats <- data.frame(
+    group = c("reference", "evaluated"),
+    situation = c("usm1", "usm1"),
+    variable = c("LAI", "LAI"),
+    rRMSE = c(0.10, 0.10 * (1 + 1e-12)),
+    n_obs = c(20, 20),
+    stringsAsFactors = FALSE
+  )
+  cmp <- deteriorated_usm_comparison(stats, percentage = 10, species = "wheat")
+  expect_identical(nrow(cmp), 0L)
 })
 
 test_that("deteriorated_usm_comparison is empty when all ratios improved", {

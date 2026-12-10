@@ -19,6 +19,7 @@ SpeciesEvaluation <- R6::R6Class("SpeciesEvaluation", # nolint: object_name_lint
     usms = NULL,
     var2exclude = NULL,
     percentage = NULL,
+    tolerance = NULL,
     output_dir = NULL,
     eval_workspace = NULL,
     backend = NULL,
@@ -69,7 +70,8 @@ SpeciesEvaluation <- R6::R6Class("SpeciesEvaluation", # nolint: object_name_lint
         private$rrmse_comparisons[[spec]] <- rrmse_comparison(
           species = spec,
           stats = stats$stats,
-          percentage = private$percentage
+          percentage = private$percentage,
+          tolerance = private$tolerance
         )
         private$logger$info(
           "Species comparison for species ", spec, " generated"
@@ -209,6 +211,8 @@ SpeciesEvaluation <- R6::R6Class("SpeciesEvaluation", # nolint: object_name_lint
     #' @param var2exclude Optional character vector of variables to exclude.
     #' @param percentage Threshold (%) above which a variable is flagged as
     #' deteriorated vs. the reference.
+    #' @param tolerance Tolerance (%) on the rRMSE ratio under which a
+    #' variable is flagged as unchanged vs. the reference.
     #' @param output_dir Output directory for CSV/plot exports.
     #' @param parallel,cores Parallel execution options. Only used to build
     #' a default `backend` when one isn't supplied.
@@ -225,6 +229,7 @@ SpeciesEvaluation <- R6::R6Class("SpeciesEvaluation", # nolint: object_name_lint
       usms = NULL,
       var2exclude = NULL,
       percentage = 5,
+      tolerance = default_tolerance,
       output_dir = NULL,
       parallel = FALSE,
       cores = NA,
@@ -237,6 +242,7 @@ SpeciesEvaluation <- R6::R6Class("SpeciesEvaluation", # nolint: object_name_lint
       private$usms <- usms
       private$var2exclude <- var2exclude
       private$percentage <- percentage
+      private$tolerance <- tolerance
       private$output_dir <- output_dir
       private$backend <- backend %||% ParallelBackend$new(parallel, cores)
       private$workspace <- workspace %||% EvalWorkspace$new(eval_workspace)
